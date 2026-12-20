@@ -3,7 +3,7 @@ tags: [project, ai, software-eng]
 created: 2026-11-20
 status: active
 source: original
-next_action: "First git commit + push to GitHub, then Part 2 (similarity: z-scores + cosine)"
+next_action: "Fill the 4 TODOs in lib/similarity/similarity.ts (EXERCISES-2.md), then the bonus: fix MacAllister matching wingers"
 ---
 
 # Scout
@@ -46,6 +46,7 @@ flowchart LR
 
 | Date | Update |
 |------|--------|
+| 2026-11-22 | Pushed to github.com/Julien-ser/scout (public) and deployed on Vercel: https://scout-neon-iota.vercel.app/ (starter page for now). Part 2 skeleton built: similarity.ts (toVector, zScoreColumns, cosineSimilarity, findSimilar), 4 tests, `npm run similar`, EXERCISES-2.md. Reference check: Messi → Neymar, Mbappé (good); MacAllister → wingers (bad, becomes the bonus exercise). |
 | 2026-11-22 | Part 1 done by Julien: 6/6 tests, players.json built (680 players; Messi 734 min / 7 goals, matches the reference). Real-data check caught an Ex 3 bug the tests missed (end minute = first event of last period), so the Ex 3 test now has a period-2 event before the Half End. |
 | 2026-11-20 | Scaffolded Next.js 16 app. Wrote StatsBomb types, fetcher (64 WC 2022 matches), 6 stats exercises with tests, and the players.json builder. Verified end to end with a hidden reference solution (680 players, Messi 7 goals / 734 min), then restored the blank exercises. `tsc` and `next build` pass. git initialized, no commits. |
 

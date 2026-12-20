@@ -10,7 +10,8 @@
     "lint": "eslint",
     "fetch": "node scripts/fetch-statsbomb.ts",
     "build:players": "node scripts/build-players.ts",
-    "test": "node --test \"lib/**/*.test.ts\""
+    "test": "node --test \"lib/**/*.test.ts\"",
+    "similar": "node scripts/similar.ts"
   },
   "dependencies": {
     "next": "16.4.6",
