@@ -31,6 +31,9 @@ export async function POST(request: Request) {
   if (question.length < 3 || question.length > 300) {
     return Response.json({ error: "Ask a question between 3 and 300 characters." }, { status: 400 });
   }
+  if (!process.env.OPENROUTER_API_KEY) {
+    return Response.json({ error: "The AI scout is offline right now. Players like still works." }, { status: 503 });
+  }
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
   const blocked = limited(ip);
   if (blocked) return Response.json({ error: blocked }, { status: 429 });
