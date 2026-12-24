@@ -1,6 +1,8 @@
-// Turns data/raw/<comp>-<season>/ into data/players.json using YOUR functions in lib/stats/aggregate.ts.
-// Usage: npm run build:players            (World Cup 2022)
-//        npm run build:players -- 55 282
+// Turns one or more data/raw/<comp>-<season>/ folders into data/players.json using YOUR functions in lib/stats/aggregate.ts.
+// Players are merged across folders by StatsBomb player_id (same id in every competition).
+// Usage: npm run build:players                            (Euro 2024 + Copa America 2024)
+//        npm run build:players -- 43-106                  (just World Cup 2022)
+//        npm run build:players -- 55-282 223-282 43-106   (all three combined)
 import { readFile, writeFile } from "node:fs/promises";
 import type { Event, Lineup, Match } from "../lib/statsbomb/types.ts";
 import {
@@ -14,13 +16,14 @@ import {
   type PlayerSeason,
 } from "../lib/stats/aggregate.ts";
 
-const [competitionId = "43", seasonId = "106"] = process.argv.slice(2);
-const DIR = `data/raw/${competitionId}-${seasonId}`;
+const args = process.argv.slice(2);
+const DIRS = (args.length ? args : ["55-282", "223-282"]).map((d) => `data/raw/${d}`);
 const readJson = async <T>(path: string): Promise<T> => JSON.parse(await readFile(path, "utf8"));
 
 type Acc = { name: string; country: string; matches: number; minutes: number; totals: Counts; posMinutes: Map<string, number> };
 const players = new Map<number, Acc>();
 
+for (const DIR of DIRS) {
 for (const m of await readJson<Match[]>(`${DIR}/matches.json`)) {
   const events = await readJson<Event[]>(`${DIR}/events/${m.match_id}.json`);
   const lineups = await readJson<Lineup[]>(`${DIR}/lineups/${m.match_id}.json`);
@@ -48,6 +51,7 @@ for (const m of await readJson<Match[]>(`${DIR}/matches.json`)) {
     }
     players.set(lp.player_id, acc);
   }
+}
 }
 
 const out: PlayerSeason[] = [...players].map(([playerId, a]) => ({
